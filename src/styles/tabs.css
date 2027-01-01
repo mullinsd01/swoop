@@ -1,0 +1,183 @@
+/*
+ * Folder tabs: dividers that join onto the coloured page below. The chosen one
+ * stands taller and has no line under it, so it never relies on colour alone.
+ */
+.tab-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.25rem;
+  padding-inline: 0.75rem;
+  padding-top: 0.75rem;
+  /* Tuck the bottoms of the tabs away, and leave room for the line. */
+  clip-path: inset(-1rem -100vw 0);
+}
+
+/* The edge of the page, drawn over every tab except the chosen one. */
+.tab-list::after {
+  content: "";
+  position: absolute;
+  inset: auto -100vw 0;
+  height: 6px;
+  background: var(--magpie);
+}
+
+/*
+ * Sits over the last 2px of the tabs, or a hairline can show where they meet. The
+ * bottom edge keeps a blue page apart from the blue section that comes after it.
+ */
+.tab-panels {
+  position: relative;
+  z-index: 1;
+  margin-top: -2px;
+  border-bottom: 4px solid var(--magpie);
+}
+
+.tab,
+.tab-panel {
+  background: var(--tone);
+  color: var(--magpie);
+}
+
+[data-tone="yellow"].tab,
+[data-tone="yellow"].tab-panel {
+  --tone: var(--swoop);
+}
+
+[data-tone="sky"].tab,
+[data-tone="sky"].tab-panel {
+  --tone: var(--sky);
+}
+
+[data-tone="white"].tab,
+[data-tone="white"].tab-panel {
+  --tone: var(--feather);
+}
+
+[data-tone="black"].tab,
+[data-tone="black"].tab-panel {
+  --tone: var(--magpie);
+  color: var(--feather);
+}
+
+.tab {
+  position: relative;
+  min-height: 4rem;
+  padding: 0.25rem 0.125rem 1rem;
+  border: 4px solid var(--magpie);
+  border-bottom-width: 0;
+  border-radius: 1.125rem 1.125rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(0.875rem, 4vw, 1.1875rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  transform: translateY(0.5rem);
+  transition: transform 220ms var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    transform: translateY(0.25rem);
+  }
+}
+
+/* Sits over the line, so the tab and its page read as one piece. */
+.tab[aria-selected="true"] {
+  z-index: 1;
+  transform: none;
+}
+
+.tab-panel {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.tab-panel:focus-visible {
+  outline-offset: -8px;
+}
+
+.tab-panel[data-active="false"] {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .tab-list {
+    gap: 0.75rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+
+  .tab {
+    min-height: 4.5rem;
+    padding-bottom: 0.75rem;
+    border-radius: 1.75rem 1.75rem 0 0;
+    font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+  }
+}
+
+@media (min-width: 64rem) {
+  .tab-panels {
+    display: grid;
+  }
+
+  /* Stacked in one cell, so the page doesn't jump when you swap. */
+  .tab-panel {
+    display: grid;
+    grid-area: 1 / 1;
+    align-items: center;
+  }
+
+  .tab-panel[data-active="false"] {
+    display: grid;
+    visibility: hidden;
+  }
+}
+
+/* Without JavaScript the tabs can't work, so every page is laid out in turn. */
+@media (scripting: none) {
+  .tab-list {
+    display: none;
+  }
+
+  .tab-panels,
+  .tab-panel,
+  .tab-panel[data-active="false"] {
+    display: block;
+    visibility: visible;
+  }
+
+  .tab-panel {
+    border-top: 4px solid var(--magpie);
+  }
+
+  .tab-panel::before {
+    content: attr(data-name);
+    display: block;
+    max-width: 80rem;
+    margin: 0 auto 1.5rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab-panel[data-active="true"] .tab-rise {
+    animation: tab-rise 380ms var(--ease-spring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab {
+    transition: none;
+  }
+}
+
+@keyframes tab-rise {
+  from {
+    transform: translateY(28px);
+  }
+}

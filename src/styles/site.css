@@ -1,0 +1,77 @@
+/* Small parts used around the page. */
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: 1rem;
+  background: var(--magpie);
+  color: var(--swoop);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline-color: var(--swoop);
+}
+
+.menu-icon path {
+  transform-box: view-box;
+  transform-origin: 14px 14px;
+  transition: transform 260ms var(--ease-spring);
+}
+
+.menu-icon[data-open="true"] path:first-child {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.menu-icon[data-open="true"] path:last-child {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+.question summary {
+  list-style: none;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Inside the lines above and below, not on top of them. */
+.question summary:focus-visible {
+  outline-offset: -8px;
+}
+
+.question-stem {
+  transform-box: view-box;
+  transform-origin: 22px 22px;
+  transition: transform 260ms var(--ease-spring);
+}
+
+/* Plus becomes minus. */
+.question[open] .question-stem {
+  transform: rotate(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu-drop {
+    animation: menu-drop 240ms var(--ease-spring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-icon path,
+  .question-stem {
+    transition: none;
+  }
+}
+
+@keyframes menu-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+}

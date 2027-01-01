@@ -1,0 +1,96 @@
+/*
+ * Chunky buttons. The face sits on a solid black edge and slides down onto it
+ * when pressed, so only `transform` ever animates.
+ */
+.btn {
+  --edge: 7px;
+  position: relative;
+  display: inline-flex;
+  padding-bottom: var(--edge);
+  border-radius: 1.375rem;
+  color: var(--magpie);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  border-radius: 0 0 1.375rem 1.375rem;
+  background: var(--magpie);
+}
+
+.btn-face {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.625rem;
+  border: 3px solid var(--magpie);
+  border-radius: 1.375rem;
+  background: var(--btn-fill, var(--swoop));
+  font-size: 1.125rem;
+  transition: transform 220ms var(--ease-spring);
+}
+
+.btn[data-tone="white"] {
+  --btn-fill: var(--feather);
+}
+
+.btn[data-tone="sky"] {
+  --btn-fill: var(--sky);
+}
+
+.btn[data-size="small"] {
+  --edge: 5px;
+  border-radius: 1rem;
+}
+
+.btn[data-size="small"]::before {
+  border-radius: 0 0 1rem 1rem;
+}
+
+.btn[data-size="small"] .btn-face {
+  min-height: 2.75rem;
+  padding: 0.25rem 1rem;
+  border-radius: 1rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 22rem) {
+  .btn[data-size="small"] .btn-face {
+    padding-inline: 0.625rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (hover: hover) {
+  .btn:hover .btn-face {
+    transform: translateY(-3px);
+  }
+}
+
+.btn:active .btn-face,
+.btn[data-pressed="true"] .btn-face {
+  transform: translateY(var(--edge));
+  transition-duration: 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-face {
+    transition: none;
+  }
+
+  .btn:hover .btn-face {
+    transform: none;
+  }
+}

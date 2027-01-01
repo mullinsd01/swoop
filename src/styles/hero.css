@@ -1,0 +1,308 @@
+/*
+ * Hero entrance. Without animation (reduced motion, old browser, anything
+ * going wrong) Mags is already on the chair and the lesson is on the desk.
+ */
+.hero-stage {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+}
+
+.hero-copy {
+  padding-top: 6.5rem;
+}
+
+/*
+ * Phones: small enough that the landing happens on the first screen, even with
+ * the browser's own bars taking their share.
+ */
+.hero-scene {
+  position: relative;
+  width: calc(100% + 1rem);
+  margin: auto -0.5rem 0;
+  container-type: inline-size;
+  aspect-ratio: 820 / 640;
+}
+
+.hero-trail-wide {
+  display: none;
+}
+
+@media (max-width: 39.99rem) {
+  .hero-buttons .btn-face {
+    padding-inline: clamp(0.75rem, 3.6vw, 1.5rem);
+    font-size: clamp(0.9375rem, 4.1vw, 1.125rem);
+  }
+}
+
+@media (min-width: 40rem) {
+  .hero-copy {
+    padding-top: 8rem;
+  }
+
+  /* As big as the space under the words allows. */
+  .hero-scene {
+    width: clamp(26rem, calc((100svh - 32rem) * 1.28), 100%);
+    margin-inline: auto;
+  }
+}
+
+/*
+ * Side by side. The classroom stands in the bottom corner, as big as it can get
+ * without its whiteboard reaching the first line of the headline.
+ */
+@media (min-width: 64rem) and (min-aspect-ratio: 11/10) {
+  .hero-stage {
+    --stage: min(100svh, 68rem);
+    --copy-top: clamp(7rem, 20svh, 12rem);
+    --first-line: calc(1.12 * clamp(3rem, 9vw, 8rem));
+    min-height: var(--stage);
+  }
+
+  .hero-copy {
+    padding-block: var(--copy-top) 3rem;
+  }
+
+  .hero-scene {
+    position: absolute;
+    /* On very wide screens it stays beside the words, not off in the far corner. */
+    right: max(1vw, calc(50vw - 60rem));
+    bottom: 0;
+    width: min(
+      51vw,
+      calc(45vw + 4.5rem),
+      58rem,
+      calc((var(--stage) - var(--copy-top) - var(--first-line) - 0.75rem) * 1.41)
+    );
+    margin: 0;
+  }
+
+  .hero-trail-narrow {
+    display: none;
+  }
+
+  .hero-trail-wide {
+    display: block;
+  }
+}
+
+/* A phone held sideways. Side by side again, so the buttons stay on screen. */
+@media (min-width: 40rem) and (max-height: 30rem) {
+  .hero-copy {
+    width: 56%;
+    padding-block: 6.25rem 1rem;
+  }
+
+  .hero-buttons .btn-face {
+    min-height: 2.875rem;
+    padding-inline: clamp(0.625rem, 1.8vw, 1rem);
+    font-size: 1rem;
+  }
+
+  .hero-scene {
+    position: absolute;
+    right: 1vw;
+    bottom: 0;
+    width: min(43vw, calc((100svh - 5.5rem) * 1.28));
+    margin: 0;
+  }
+
+  .hero-trail-narrow {
+    display: none;
+  }
+
+  .hero-trail-wide {
+    display: block;
+  }
+}
+
+.hero-perch,
+.hero-flyer,
+.hero-falling-sheet {
+  position: absolute;
+}
+
+.hero-perch {
+  transform-origin: 47% 98%;
+}
+
+/* Finished state: these two have already done their job. */
+.hero-flyer,
+.hero-falling-sheet,
+.hero-trail path {
+  opacity: 0;
+}
+
+.hero-trail {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hero-chair {
+  transform-box: view-box;
+  transform-origin: 672px 640px;
+}
+
+.hero-flat-sheet {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-stage:not([data-settled="true"]) {
+    .hero-flyer {
+      animation: hero-flight-narrow var(--flight) linear both, hero-vanish 1ms linear var(--flight) forwards;
+    }
+
+    .hero-trail-narrow path {
+      animation: hero-flight-narrow-trail calc(var(--flight) * 1.22) linear both;
+    }
+
+    .hero-trail-wide path {
+      animation: hero-flight-wide-trail calc(var(--flight) * 1.22) linear both;
+    }
+
+    .hero-perch {
+      animation: hero-land 420ms ease-out var(--flight) both;
+    }
+
+    .hero-chair {
+      animation: hero-wobble 620ms ease-out var(--flight) both;
+    }
+
+    .hero-falling-sheet {
+      animation: hero-flutter var(--sheet) ease-in-out var(--flight) both;
+    }
+
+    .hero-flat-sheet {
+      animation: hero-sheet-lands 260ms var(--ease-spring) calc(var(--flight) + var(--sheet)) both;
+    }
+
+    .hero-perch .mags-eyes {
+      animation: hero-blink 180ms ease-in-out var(--blink) both;
+    }
+
+    .hero-perch .mags-wing {
+      animation: mags-wave 950ms ease-in-out var(--wave) both;
+    }
+
+    .hero-underline path {
+      animation: swoop-draw 420ms ease-out 260ms both;
+    }
+  }
+}
+
+@media (min-width: 64rem) and (min-aspect-ratio: 11/10) and (prefers-reduced-motion: no-preference),
+  (min-width: 40rem) and (max-height: 30rem) and (prefers-reduced-motion: no-preference) {
+  .hero-stage:not([data-settled="true"]) .hero-flyer {
+    animation-name: hero-flight-wide, hero-vanish;
+  }
+}
+
+@keyframes hero-vanish {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-land {
+  0% {
+    opacity: 0;
+    transform: scale(1.1, 0.82);
+  }
+  1% {
+    opacity: 1;
+    transform: scale(1.1, 0.82);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-3%) scale(0.95, 1.06);
+  }
+  75% {
+    transform: scale(1.02, 0.98);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes hero-wobble {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(3.4deg);
+  }
+  50% {
+    transform: rotate(-2deg);
+  }
+  76% {
+    transform: rotate(0.9deg);
+  }
+}
+
+@keyframes hero-flutter {
+  0% {
+    opacity: 0;
+    transform: translate(37cqw, -15cqw) rotate(-6deg);
+  }
+  1% {
+    opacity: 1;
+    transform: translate(37cqw, -15cqw) rotate(-6deg);
+  }
+  32% {
+    opacity: 1;
+    transform: translate(26cqw, -17cqw) rotate(-22deg);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(9cqw, -9cqw) rotate(18deg);
+  }
+  99% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(-3deg) scaleY(0.42);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scaleY(0.4);
+  }
+}
+
+@keyframes hero-sheet-lands {
+  0% {
+    opacity: 0;
+    transform: scale(1.18, 1.3);
+  }
+  1% {
+    opacity: 1;
+    transform: scale(1.18, 1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-blink {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  40%,
+  60% {
+    transform: scaleY(0.06);
+  }
+}
+
+@keyframes swoop-draw {
+  /* A touch past the start, or the round end shows as a dot. */
+  from {
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
